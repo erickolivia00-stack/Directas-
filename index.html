@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Integrales Directas</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.contenedor{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#0f766e;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    font-size:18px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    background:#0f766e;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#115e59;
+}
+
+#resultado{
+    margin-top:20px;
+    padding:15px;
+    background:#ccfbf1;
+    border-radius:5px;
+    font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>Calculadora de Integrales Directas</h1>
+
+    <p>Ingresa una función polinómica:</p>
+
+    <input type="text" id="funcion" placeholder="Ejemplo: 3x^2+5x-7">
+
+    <button onclick="integrar()">Integrar</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function integrar(){
+
+    let expresion = document.getElementById("funcion").value;
+
+    expresion = expresion.replace(/-/g,"+-");
+
+    let terminos = expresion.split("+");
+
+    let integral = [];
+
+    terminos.forEach(t => {
+
+        t = t.trim();
+
+        if(t === "") return;
+
+        if(t.includes("x^")){
+
+            let partes = t.split("x^");
+
+            let coef = partes[0];
+            let exp = parseInt(partes[1]);
+
+            if(coef === "") coef = 1;
+            if(coef === "-") coef = -1;
+
+            coef = parseFloat(coef);
+
+            let nuevoExp = exp + 1;
+            let nuevoCoef = coef / nuevoExp;
+
+            integral.push(nuevoCoef + "x^" + nuevoExp);
+
+        }
+        else if(t.includes("x")){
+
+            let coef = t.replace("x","");
+
+            if(coef === "") coef = 1;
+            if(coef === "-") coef = -1;
+
+            coef = parseFloat(coef);
+
+            integral.push((coef/2) + "x^2");
+        }
+        else{
+
+            let constante = parseFloat(t);
+
+            integral.push(constante + "x");
+        }
+
+    });
+
+    document.getElementById("resultado").innerHTML =
+        "<strong>∫f(x)dx = </strong>" +
+        integral.join(" + ").replace(/\+\s\-/g,"- ") +
+        " + C";
+}
+</script>
+
+</body>
+</html>
